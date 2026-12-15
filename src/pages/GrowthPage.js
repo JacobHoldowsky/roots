@@ -87,6 +87,31 @@ const GrowthPage = () => (
             </li>
           ))}
         </ol>
+        <div className="pathways">
+          <div className="pathways__head">
+            <Eyebrow>Step 4</Eyebrow>
+            <h3>{growth.pathways.title}</h3>
+            {growth.pathways.intro.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </div>
+          <ul className="pathways__options">
+            {growth.pathways.options.map((o) => (
+              <li key={o.title}>
+                <h4>{o.title}</h4>
+                <p>{o.body}</p>
+                {o.list && (
+                  <ul>
+                    {o.list.map((l) => (
+                      <li key={l}>{l}</li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="pathways__close">{growth.pathways.close}</p>
+        </div>
       </div>
     </section>
 

@@ -1,7 +1,27 @@
 import React from "react";
 import { Certificates, Ext, PageHead } from "../components/ui";
-import { contact, wellness, wellnessCertificates } from "../content";
+import { contact, img, wellness, wellnessCertificates } from "../content";
 import { ContactLinks, Resources } from "./GrowthPage";
+import { ReactComponent as XRay } from "@fortawesome/fontawesome-free/svgs/solid/x-ray.svg";
+import { ReactComponent as Viruses } from "@fortawesome/fontawesome-free/svgs/solid/viruses.svg";
+import { ReactComponent as PersonDress } from "@fortawesome/fontawesome-free/svgs/solid/person-dress.svg";
+import { ReactComponent as Utensils } from "@fortawesome/fontawesome-free/svgs/solid/utensils.svg";
+import { ReactComponent as UserDoctor } from "@fortawesome/fontawesome-free/svgs/solid/user-doctor.svg";
+import { ReactComponent as Brain } from "@fortawesome/fontawesome-free/svgs/solid/brain.svg";
+import { ReactComponent as PersonWalking } from "@fortawesome/fontawesome-free/svgs/solid/person-walking.svg";
+import { ReactComponent as Hands } from "@fortawesome/fontawesome-free/svgs/solid/hands.svg";
+import { ReactComponent as Droplet } from "@fortawesome/fontawesome-free/svgs/solid/droplet.svg";
+import { ReactComponent as Leaf } from "@fortawesome/fontawesome-free/svgs/solid/leaf.svg";
+
+// The same icons the current live site uses for each category.
+const icons = {
+  "x-ray": XRay, viruses: Viruses, "person-dress": PersonDress, utensils: Utensils, "user-doctor": UserDoctor,
+  brain: Brain, "person-walking": PersonWalking, hands: Hands, droplet: Droplet, leaf: Leaf,
+};
+const Icon = ({ name }) => {
+  const C = icons[name];
+  return <C className="icon" aria-hidden="true" focusable="false" />;
+};
 
 const WellnessPage = () => (
   <>
@@ -15,6 +35,7 @@ const WellnessPage = () => (
         <ul className="concerns">
           {wellness.concerns.map((c) => (
             <li key={c.title}>
+              <Icon name={c.icon} />
               <h3>{c.title}</h3>
               <p>{c.examples}</p>
             </li>
@@ -29,15 +50,18 @@ const WellnessPage = () => (
           <h2>{wellness.methodsHeading}</h2>
         </div>
         <div className="methods">
-          {wellness.methods.map((m, i) => (
+          {wellness.methods.map((m) => (
             <article key={m.title} className="method">
-              <p className="method__n">{String(i + 1).padStart(2, "0")}</p>
+              <p className="method__n method__n--icon">
+                <Icon name={m.icon} />
+              </p>
               <div>
                 <h3>{m.title}</h3>
                 {m.tagline && <p className="method__tagline">{m.tagline}</p>}
                 <p>{m.body}</p>
                 {m.link && (
                   <p className="method__links">
+                    {m.logo && <img className="method__logo" src={img(m.logo)} alt="" loading="lazy" />}
                     <Ext href={m.link.href}>{m.link.label}</Ext>
                   </p>
                 )}

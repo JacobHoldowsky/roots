@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { contact } from "../content";
+import { ReactComponent as LinkedInLogo } from "@fortawesome/fontawesome-free/svgs/brands/linkedin.svg";
 
 /** Marks copy that is NOT from the current site and needs Mimi's approval. */
 export const Draft = ({ children, block }) => {
@@ -29,6 +30,14 @@ export const Ext = ({ href, children, className = "" }) => (
   </a>
 );
 
+export const LinkedIn = ({ className = "" }) => (
+  <a className={`linkedin ${className}`} href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+    <LinkedInLogo className="linkedin__logo" aria-hidden="true" focusable="false" />
+    <span>Mimi Birnbaum on LinkedIn</span>
+    <span className="sr-only"> (opens in a new tab)</span>
+  </a>
+);
+
 export const Eyebrow = ({ children }) => <p className="eyebrow">{children}</p>;
 
 /** Email / text call to action used at the foot of every page. */
@@ -47,7 +56,7 @@ export const ContactBand = () => (
           Text {contact.phoneDisplay}
         </a>
         <a className="btn btn--ghost-light" href={contact.mailto}>
-          Email Mimi
+          Email: {contact.email}
         </a>
       </div>
     </div>
@@ -68,7 +77,7 @@ export const Testimonial = ({ t, full }) => (
 );
 
 /** Certificate thumbnails with a keyboard-accessible lightbox. */
-export const Certificates = ({ items, initial = 8 }) => {
+export const Certificates = ({ items, initial = 8, className = "", noun = "Certificate" }) => {
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState(null);
   const dialog = useRef(null);
@@ -85,7 +94,7 @@ export const Certificates = ({ items, initial = 8 }) => {
 
   return (
     <>
-      <ul className="certs">
+      <ul className={`certs ${className}`}>
         {shown.map((c, i) => (
           <li key={c.src}>
             <button type="button" onClick={() => setOpen(i)}>
@@ -112,12 +121,12 @@ export const Certificates = ({ items, initial = 8 }) => {
       >
         {open !== null && (
           <div className="lightbox__in">
-            <img src={items[open].src} alt={`Certificate: ${items[open].title}`} />
+            <img src={items[open].src} alt={`${noun}: ${items[open].title}`} />
             <div className="lightbox__bar">
               <p>{items[open].title}</p>
               <div>
-                <button type="button" onClick={() => step(-1)} aria-label="Previous certificate">←</button>
-                <button type="button" onClick={() => step(1)} aria-label="Next certificate">→</button>
+                <button type="button" onClick={() => step(-1)} aria-label="Previous">←</button>
+                <button type="button" onClick={() => step(1)} aria-label="Next">→</button>
                 <button type="button" onClick={() => setOpen(null)}>Close</button>
               </div>
             </div>

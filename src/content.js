@@ -7,6 +7,7 @@ export const contact = {
   phoneDisplay: "(845) 445-9230",
   mailto: "mailto:appointmentsbymimi@gmail.com",
   sms: "sms:+18454459230",
+  linkedin: "https://www.linkedin.com/in/mimi-birnbaum-2b3047265/",
   smsCall:
     "sms:+18454459230?body=Hi, I would like to set up a complimentary 10 minute phone call.",
 };
@@ -253,6 +254,35 @@ export const growth = {
       body: "Each client is looked at individually and an appropriate program is recommended based on your unique profile. At Roots, a large focus is placed on creating a practical carryover program to implement at home. Parents are expected to work with their children on activities and strategies between sessions. This helps strengthen the skills that are being built during therapy sessions.",
     },
   ],
+  // Step 4: Mimi's own wording, from her email of Dec 15, 2026.
+  pathways: {
+    title: "Treatment Pathways at Roots",
+    intro: [
+      "At Roots, we believe in working smarter, not harder. We look for the most effective and efficient way to treat each child.",
+      "After the evaluation, we schedule a follow-up call to go over the results. Based on your child's clinical background and individual needs, we'll recommend one of these pathways:",
+    ],
+    options: [
+      {
+        title: "Consulting-Based",
+        body: "We start with 6–8 weeks of therapy built around a personalized Home Exercise Program. Then we move to consulting sessions every two weeks or once a month, so we can track progress and update the program as your child grows.",
+      },
+      {
+        title: "Intensives",
+        body: "Intensives give your child focused, concentrated work in a short time. Depending on your child's needs, an intensive may include:",
+        list: [
+          "90-minute sessions, typically 3 times a week for 3 weeks",
+          "A Tomatis Listening Program intensive done at home, as an adjunct to treatment sessions",
+          "Referrals to other professionals for a team approach",
+        ],
+      },
+      {
+        title: "Weekly Sessions",
+        body: "When the other pathways aren't the right fit, we offer weekly sessions. Your child comes to our sensory gym regularly to build skills step by step with hands-on support. We keep parents involved, so progress carries over at home.",
+      },
+    ],
+    close:
+      "Whatever pathway we recommend, the plan is always individualized, and it can change as your child grows.",
+  },
   resources: [
     {
       label: "OT Tools",
@@ -267,10 +297,6 @@ export const growth = {
       note: "Use affiliate code 3A9905119 for 10% off",
       href: "https://www.forbrain.com/",
     },
-    {
-      label: "Tomatis Infinite Headphones",
-      href: "https://infinite.tomatis.com/product/tomatis-infinite-headphones-and-accessories/",
-    },
     { label: "Brainbeat", href: "https://brainbeat.com/" },
   ],
 };
@@ -280,16 +306,21 @@ export const wellness = {
   concerns: [
     {
       title: "Muscular/skeletal problems",
+      icon: "x-ray",
       examples: "Torticollis, back pain, flat feet, scoliosis, postural asymmetry",
     },
-    { title: "Poor immune system", examples: "Ear infections, eczema" },
+    { title: "Poor immune system",
+      icon: "viruses", examples: "Ear infections, eczema" },
     {
       title: "Women’s health concerns/Hormonal imbalance",
+      icon: "person-dress",
       examples: "PMS, PCOS",
     },
-    { title: "Digestive issues", examples: "Reflux, constipation" },
+    { title: "Digestive issues",
+      icon: "utensils", examples: "Reflux, constipation" },
     {
       title: "Other physical concerns",
+      icon: "user-doctor",
       examples: "Bedwetting, pre/post tongue tie release",
     },
   ],
@@ -298,11 +329,15 @@ export const wellness = {
   methods: [
     {
       title: "Craniosacral Therapy (CST)",
+      icon: "brain",
+      logo: "logo-upledger",
       body: "Craniosacral therapy is a gentle, hands-on approach that works with the craniosacral system, which includes the membranes and cerebrospinal fluid that surround the brain and spinal cord. By gently working on the bones of the skull, spine, and pelvis, they can enhance the flow and balance of cerebrospinal fluid, improving the function of the central nervous system. This therapy alleviates pain, reduces tension, and promotes relaxation and overall well-being. It is often used to treat conditions such as headaches, neck and back pain, stress-related disorders, and developmental issues in children.",
       link: { label: "upledger.com", href: "https://www.upledger.com/" },
     },
     {
       title: "MNRI (Reflex Integration)",
+      icon: "person-walking",
+      logo: "logo-mnri",
       body: "MNRI is a therapeutic approach focusing on the integration and remediation of reflex patterns in the nervous system. The therapy aims to address developmental and neurological challenges by working with reflexes that are not properly integrated. This can impact aspects of motor, sensory, emotional, and cognitive functions.",
       link: {
         label: "masgutovamethod.com",
@@ -311,6 +346,8 @@ export const wellness = {
     },
     {
       title: "Visceral Manipulation",
+      icon: "hands",
+      logo: "logo-barral",
       body: "Visceral manipulation is a gentle manual therapy technique focused on improving the mobility and function of internal organs (viscera) within the abdomen and pelvis. This therapy alleviates pain and dysfunction by restoring normal organ movement and enhancing overall structural balance.",
       link: {
         label: "barralinstitute.com",
@@ -319,6 +356,7 @@ export const wellness = {
     },
     {
       title: "Raindrop Technique",
+      icon: "droplet",
       body: "The Raindrop Technique is an aromatherapy treatment, where essential oils are dripped onto the spine and feet, then massaged in. Developed by Gary Young of Young Living Essential Oils, it aims to balance energy, support immune function, aid in relaxation and overall well-being.",
       link: {
         label: "youngliving.com",
@@ -327,6 +365,7 @@ export const wellness = {
     },
     {
       title: "Custom Herbal Formulations and Supplements",
+      icon: "leaf",
       tagline: "Great herbalists treat people, not diseases",
       body: "A custom herbal formula is personalized to your specific health needs, considering medical history, symptoms, and individual constitutional tendencies.",
     },
@@ -370,7 +409,7 @@ const mnriTitles = [
   "MNRI Visual and Auditory Reflexes Integration",
 ];
 
-const img = (name) => require(`./assets/opt/${name}.webp`);
+export const img = (name) => require(`./assets/opt/${name}.webp`);
 
 export const growthCertificates = [
   ...mnriTitles.map((title, i) => ({ title, src: img(`cert-mnri-${i + 1}`) })),
@@ -400,4 +439,11 @@ export const institutes = [
   { name: "Upledger Institute International", src: img("logo-upledger") },
   { name: "The Barral Institute", src: img("logo-barral") },
   { name: "Vital Links", src: img("logo-vitallinks") },
+];
+
+// Titles are the ones printed on Mimi's own images (emailed Dec 15, 2026).
+export const projects = [
+  { title: "A Sensory Gym on a Budget", src: img("project-sensory-gym") },
+  { title: "Meet the Toolkit: A Community Pop-Up Event", src: img("project-pop-up") },
+  { title: "In-Person Workshop: Keeping Your Roots Grounded", src: img("project-workshop") },
 ];

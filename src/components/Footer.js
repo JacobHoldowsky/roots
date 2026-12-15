@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { contact, practice } from "../content";
+import { LinkedIn } from "./ui";
 import mark from "../assets/opt/mark-small.webp";
 
 const Footer = () => (
@@ -20,11 +21,12 @@ const Footer = () => (
       </nav>
       <div className="site-footer__contact">
         <p>
-          Email <a href={contact.mailto}>{contact.email}</a>
+          Email: <a href={contact.mailto}>{contact.email}</a>
         </p>
         <p>
-          Text <a href={contact.sms}>{contact.phoneDisplay}</a>
+          Text: <a href={contact.sms}>{contact.phoneDisplay}</a>
         </p>
+        <LinkedIn />
       </div>
     </div>
     <div className="wrap site-footer__legal">

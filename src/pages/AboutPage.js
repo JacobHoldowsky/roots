@@ -1,8 +1,7 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { ContactBand, Draft, Ext, Eyebrow, PageHead, Testimonial, TextLink } from "../components/ui";
-import { aboutMimi, book, divisions, practice, testimonials, training } from "../content";
-import mark from "../assets/opt/mark.webp";
+import { Certificates, ContactBand, Draft, Ext, LinkedIn, Eyebrow, PageHead, Testimonial, TextLink } from "../components/ui";
+import { aboutMimi, book, divisions, practice, projects, testimonials, training } from "../content";
 
 const AboutPage = () => {
   const { hash } = useLocation();
@@ -32,16 +31,13 @@ const AboutPage = () => {
       <section className="section section--mist">
         <div className="wrap split split--top">
           <div className="split__media">
-            <Draft block>
-              <div className="portrait">
-                <img src={mark} alt="" />
-                <p>Portrait of Mimi to be supplied</p>
-              </div>
-            </Draft>
+            <h2 className="h3">Growing Roots: Projects Along the Way</h2>
+            <Certificates items={projects} initial={3} className="certs--projects" noun="Project" />
           </div>
           <div className="split__copy prose">
             <Eyebrow>{practice.therapist}</Eyebrow>
             <h2>About Mimi</h2>
+            <LinkedIn />
             {aboutMimi.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
