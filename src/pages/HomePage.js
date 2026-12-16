@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Arrow, ContactBand, Draft, Ext, Eyebrow, Testimonial, TextLink } from "../components/ui";
+import { Arrow, ContactBand, Ext, Eyebrow, Testimonial, TextLink } from "../components/ui";
 import { book, credentials, divisions, institutes, practice, testimonials } from "../content";
 import mark from "../assets/opt/mark.webp";
 import cover from "../assets/opt/book-cover.webp";
@@ -51,7 +51,7 @@ const HomePage = () => (
         <div className="section__head">
           <Eyebrow>Roots consists of two divisions</Eyebrow>
           <h2>
-            <Draft>Two ways Roots can help</Draft>
+            Two ways Roots can help
           </h2>
         </div>
         <div className="divisions">

@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Certificates, ContactBand, Draft, Ext, LinkedIn, Eyebrow, PageHead, Testimonial, TextLink } from "../components/ui";
+import { Certificates, ContactBand, Ext, LinkedIn, Eyebrow, PageHead, Testimonial, TextLink } from "../components/ui";
 import { aboutMimi, book, divisions, practice, projects, testimonials, training } from "../content";
 
 const AboutPage = () => {
@@ -11,7 +11,7 @@ const AboutPage = () => {
 
   return (
     <>
-      <PageHead eyebrow="About Roots" title={<Draft>Getting to the root of it</Draft>} lead={practice.intro} />
+      <PageHead eyebrow="About Roots" title="Getting to the root of it" lead={practice.intro} />
 
       <section className="section">
         <div className="wrap">
